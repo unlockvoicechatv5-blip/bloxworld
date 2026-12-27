@@ -34,7 +34,7 @@ The frontend API client defaults to `http://localhost:4000`; configure `VITE_API
 
 ## Honest implementation status
 
-This is a working frontend foundation, not a production multiplayer platform. Experience cards are showcase content, not live game servers. The avatar is a CSS preview, not the final 3D rig. The idea planner does not call an AI model or persist projects. Authentication, cloud saves, 3D world editor, safe scripting runtime, publishing, server allocation, multiplayer, friends, messaging, marketplace and BOBUX transactions still require backend services and security testing.
+This is a working frontend foundation, not a production multiplayer platform. Experience cards are showcase content, not live game servers. The avatar workshop now uses an interactive Three.js character preview; clothing, body editing and production rig/animation tools remain future work. The idea planner does not call an AI model or persist projects. Authentication, cloud saves, 3D world editor, safe scripting runtime, publishing, server allocation, multiplayer, friends, messaging, marketplace and BOBUX transactions still require backend services and security testing.
 
 ## Planned architecture
 
