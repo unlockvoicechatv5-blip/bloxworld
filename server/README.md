@@ -17,6 +17,7 @@ The frontend currently remains a separate Vite app. Configure its API base URL a
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
+- `GET /api/avatar` and `PUT /api/avatar` — read/save user avatar preferences.
 - `GET /api/auth/me`
 - `GET /api/projects`
 - `POST /api/projects`
