@@ -19,6 +19,7 @@ Base URL for local development: `http://localhost:4000`.
 - `DELETE /api/projects/:id` — delete an owned project.
 
 ## Favorites
+- `GET /api/favorites` — list favorite world IDs for the signed-in account.
 - `POST /api/favorites/:worldId` — save a favorite for the signed-in account.
 - `DELETE /api/favorites/:worldId` — remove a favorite.
 
