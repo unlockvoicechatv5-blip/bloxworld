@@ -8,6 +8,10 @@ Base URL for local development: `http://localhost:4000`.
 - `POST /api/auth/logout` — revokes the current session.
 - `GET /api/auth/me` — returns the signed-in account.
 
+## Avatar
+- `GET /api/avatar` — read the signed-in user's saved avatar preferences.
+- `PUT /api/avatar` — save an avatar preference object for the signed-in user.
+
 ## Creator projects
 - `GET /api/projects` — list projects owned by the signed-in account.
 - `POST /api/projects` — JSON: `{ "title", "description?" }`; creates a draft.
