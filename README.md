@@ -6,8 +6,8 @@ An original cross-platform community gaming platform for discovering, creating a
 
 - React + TypeScript + Vite application scaffold.
 - Responsive clean-white interface with desktop sidebar and mobile navigation.
-- Home and Discover pages with experience cards, search, genre filters and local favorites.
-- Avatar workshop preview with customization entry points.
+- Home and Discover pages intentionally start with an empty catalog; search and genre filters are ready for published experiences.
+- Interactive Three.js avatar preview, preference toggles and account-backed avatar preference storage.
 - Creator Studio with an idea-planning interface and manual workspace modules.
 - Community, account, wallet and safety navigation foundations.
 - PWA web-app manifest and GitHub Actions build workflow.
@@ -34,11 +34,11 @@ The frontend API client defaults to `http://localhost:4000`; configure `VITE_API
 
 ## Honest implementation status
 
-This is a working frontend foundation, not a production multiplayer platform. Experience cards are showcase content, not live game servers. The avatar workshop now uses an interactive Three.js character preview; clothing, body editing and production rig/animation tools remain future work. The idea planner does not call an AI model or persist projects. Authentication, cloud saves, 3D world editor, safe scripting runtime, publishing, server allocation, multiplayer, friends, messaging, marketplace and BOBUX transactions still require backend services and security testing.
+This is a working foundation, not a production multiplayer platform. The community game catalog intentionally starts empty; there are no fake published experiences. The avatar workshop uses an interactive Three.js character preview and saves preference data to the account, but full clothing/body editing and production rig/animation tools remain future work. Registration, sign-in, session handling, avatar preferences, favorite IDs and creator project drafts have API foundations. AI generation, scene editing, full cloud asset saves, safe scripting runtime, publishing, server allocation, multiplayer, friends, messaging, marketplace and BOBUX transactions still require implementation and security testing.
 
 ## Planned architecture
 
-- Client: React + TypeScript; evaluate Three.js / React Three Fiber for original 3D worlds and avatar rigs.
+- Client: React + TypeScript; Three.js for original 3D worlds and avatar rigs.
 - API: typed backend service with PostgreSQL for users, projects, inventory, entitlements and audit logs.
 - Realtime: WebSocket gateway for presence, chat and multiplayer coordination.
 - Assets: object storage with upload validation, moderation scanning, quotas and versioning.
