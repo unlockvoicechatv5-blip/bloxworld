@@ -12,6 +12,7 @@ model User {
   username     String      @unique @db.VarChar(24)
   email        String      @unique @db.VarChar(254)
   passwordHash String
+  avatarData   Json        @default("{}")
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
   sessions     Session[]
