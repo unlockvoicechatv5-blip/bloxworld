@@ -1,4 +1,4 @@
-import express,{type Request,type Response,next} from 'express';
+import express,{type Request,type Response,type NextFunction} from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -35,7 +35,7 @@ app.post('/api/auth/logout',async(req,res)=>{const token=cookie(req,cookieName);
 app.get('/api/auth/me',async(req,res)=>{const user=await currentUser(req);if(!user)return res.status(401).json({error:'Not signed in.'});return res.json({user:{id:user.id,username:user.username,email:user.email,createdAt:user.createdAt}});});
 app.get('/api/projects',async(req,res)=>{const user=await currentUser(req);if(!user)return res.status(401).json({error:'Sign in required.'});const projects=await prisma.project.findMany({where:{ownerId:user.id},orderBy:{updatedAt:'desc'},select:{id:true,title:true,description:true,status:true,createdAt:true,updatedAt:true}});return res.json({projects});});
 app.post('/api/projects',async(req,res)=>{const user=await currentUser(req);if(!user)return res.status(401).json({error:'Sign in required.'});const schema=z.object({title:z.string().trim().min(1).max(80),description:z.string().max(500).optional()});const parsed=schema.safeParse(req.body);if(!parsed.success)return res.status(400).json({error:'Project title or description is invalid.'});const project=await prisma.project.create({data:{ownerId:user.id,title:parsed.data.title,description:parsed.data.description??''},select:{id:true,title:true,description:true,status:true,createdAt:true,updatedAt:true}});return res.status(201).json({project});});
-app.use((err:unknown,_req:Request,res:Response,_next:typeof next)=>{console.error('Unhandled API error',err);if(!res.headersSent)res.status(500).json({error:'Unexpected server error.'});});
+app.use((err:unknown,_req:Request,res:Response,_next:NextFunction)=>{console.error('Unhandled API error',err);if(!res.headersSent)res.status(500).json({error:'Unexpected server error.'});});
 const server=app.listen(port,()=>console.log(`BLOCKVERSE API listening on ${port}`));
 async function shutdown(){server.close();await prisma.$disconnect();}
 process.on('SIGINT',()=>void shutdown());process.on('SIGTERM',()=>void shutdown());
