@@ -22,6 +22,16 @@ npm run dev
 npm run build
 ```
 
+## Local development
+
+1. Start PostgreSQL with `docker compose up -d db`.
+2. In `server/`, copy `.env.example` to `.env`, then install dependencies with `npm install`.
+3. Run `npx prisma migrate dev --name init` and `npm run dev` in `server/`.
+4. In the repository root, copy `.env.example` to `.env`, run `npm install`, then `npm run dev`.
+5. Open the Vite URL shown in the terminal.
+
+The frontend API client defaults to `http://localhost:4000`; configure `VITE_API_BASE_URL` if your API uses another address.
+
 ## Honest implementation status
 
 This is a working frontend foundation, not a production multiplayer platform. Experience cards are showcase content, not live game servers. The avatar is a CSS preview, not the final 3D rig. The idea planner does not call an AI model or persist projects. Authentication, cloud saves, 3D world editor, safe scripting runtime, publishing, server allocation, multiplayer, friends, messaging, marketplace and BOBUX transactions still require backend services and security testing.
